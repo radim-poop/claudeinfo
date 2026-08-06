@@ -1,0 +1,19 @@
+{
+  "name": "az-pyramida",
+  "version": "1.0.0",
+  "description": "Vědomostní hra ve stylu AZ-kvízu s otázkami generovanými Claude API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/logic.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0"
+  },
+  "license": "MIT"
+}

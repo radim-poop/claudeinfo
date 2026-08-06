@@ -1,0 +1,549 @@
+{
+  "_comment": "Záložní banka otázek pro režim bez API klíče. Pole 'band' určuje obtížnost: lehká (1-5) / těžká (6-10). Žolíky (★) se použijí pro pole bez písmene.",
+  "easy": [
+    {
+      "letter": "A",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Řecka?",
+      "answer": "Atény",
+      "accept": ["Athény", "Athens"],
+      "options": ["Atény", "Ankara", "Amsterdam", "Alžír"],
+      "explanation": "Atény jsou hlavním městem Řecka od roku 1834."
+    },
+    {
+      "letter": "B",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Maďarska?",
+      "answer": "Budapešť",
+      "accept": ["Budapest"],
+      "options": ["Budapešť", "Bukurešť", "Bratislava", "Bělehrad"],
+      "explanation": "Budapešť vznikla roku 1873 spojením Budína, Óbudy a Pešti."
+    },
+    {
+      "letter": "C",
+      "topic": "Zeměpis světa",
+      "question": "Jakým jménem byla dříve známa Srí Lanka?",
+      "answer": "Cejlon",
+      "accept": ["Ceylon"],
+      "options": ["Cejlon", "Cochin", "Cyrenaika", "Cirkasie"],
+      "explanation": "Ostrov se jmenoval Cejlon až do roku 1972."
+    },
+    {
+      "letter": "Č",
+      "topic": "Zeměpis světa",
+      "question": "Která země má po Indii nejvíce obyvatel na světě?",
+      "answer": "Čína",
+      "accept": ["Čínská lidová republika"],
+      "options": ["Čína", "USA", "Indonésie", "Brazílie"],
+      "explanation": "Indie předstihla Čínu v počtu obyvatel v roce 2023."
+    },
+    {
+      "letter": "D",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Irska?",
+      "answer": "Dublin",
+      "accept": [],
+      "options": ["Dublin", "Belfast", "Cork", "Galway"],
+      "explanation": "Dublin leží u ústí řeky Liffey do Irského moře."
+    },
+    {
+      "letter": "E",
+      "topic": "Zeměpis světa",
+      "question": "Ve které zemi stojí pyramidy v Gíze?",
+      "answer": "Egypt",
+      "accept": [],
+      "options": ["Egypt", "Etiopie", "Eritrea", "Ekvádor"],
+      "explanation": "Gíza leží na okraji Káhiry na západním břehu Nilu."
+    },
+    {
+      "letter": "F",
+      "topic": "Zeměpis světa",
+      "question": "Ve které zemi stojí Eiffelova věž?",
+      "answer": "Francie",
+      "accept": [],
+      "options": ["Francie", "Finsko", "Fidži", "Filipíny"],
+      "explanation": "Věž byla postavena pro Světovou výstavu v Paříži roku 1889."
+    },
+    {
+      "letter": "G",
+      "topic": "Zeměpis světa",
+      "question": "Jak se jmenuje největší ostrov světa?",
+      "answer": "Grónsko",
+      "accept": ["Greenland"],
+      "options": ["Grónsko", "Nová Guinea", "Madagaskar", "Island"],
+      "explanation": "Grónsko má rozlohu přes 2,1 milionu km²."
+    },
+    {
+      "letter": "H",
+      "topic": "Dějiny Česka",
+      "question": "Který spisovatel byl v prosinci 1989 zvolen československým prezidentem?",
+      "answer": "Havel",
+      "accept": ["Václav Havel"],
+      "options": ["Havel", "Masaryk", "Beneš", "Klaus"],
+      "explanation": "Václav Havel byl zvolen 29. prosince 1989."
+    },
+    {
+      "letter": "CH",
+      "topic": "Zeměpis světa",
+      "question": "Která jihoamerická země je nejdelší a nejužší?",
+      "answer": "Chile",
+      "accept": [],
+      "options": ["Chile", "Peru", "Kolumbie", "Bolívie"],
+      "explanation": "Chile je dlouhé přes 4 300 km, ale v průměru široké jen 180 km."
+    },
+    {
+      "letter": "I",
+      "topic": "Zeměpis světa",
+      "question": "Který ostrovní stát v severním Atlantiku má hlavní město Reykjavík?",
+      "answer": "Island",
+      "accept": ["Iceland"],
+      "options": ["Island", "Irsko", "Indonésie", "Itálie"],
+      "explanation": "Island leží na Středoatlantském hřbetu, proto je tak sopečný."
+    },
+    {
+      "letter": "J",
+      "topic": "Vesmír a astronomie",
+      "question": "Která planeta Sluneční soustavy je největší?",
+      "answer": "Jupiter",
+      "accept": [],
+      "options": ["Jupiter", "Saturn", "Neptun", "Země"],
+      "explanation": "Jupiter má hmotnost větší než všechny ostatní planety dohromady."
+    },
+    {
+      "letter": "K",
+      "topic": "Česká literatura",
+      "question": "Který učitel národů napsal Labyrint světa a ráj srdce?",
+      "answer": "Komenský",
+      "accept": ["Jan Amos Komenský", "Comenius"],
+      "options": ["Komenský", "Kollár", "Klácel", "Kramerius"],
+      "explanation": "Jan Amos Komenský dílo dokončil roku 1623."
+    },
+    {
+      "letter": "L",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Portugalska?",
+      "answer": "Lisabon",
+      "accept": ["Lisboa"],
+      "options": ["Lisabon", "Madrid", "Porto", "Lyon"],
+      "explanation": "Lisabon leží u ústí řeky Tejo do Atlantiku."
+    },
+    {
+      "letter": "M",
+      "topic": "Vesmír a astronomie",
+      "question": "Která planeta se přezdívá rudá?",
+      "answer": "Mars",
+      "accept": [],
+      "options": ["Mars", "Merkur", "Venuše", "Jupiter"],
+      "explanation": "Načervenalou barvu způsobují oxidy železa v půdě."
+    },
+    {
+      "letter": "N",
+      "topic": "Zeměpis světa",
+      "question": "Jak se jmenuje nejdelší řeka Afriky?",
+      "answer": "Nil",
+      "accept": [],
+      "options": ["Nil", "Niger", "Kongo", "Zambezi"],
+      "explanation": "Nil měří zhruba 6 650 km."
+    },
+    {
+      "letter": "O",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Norska?",
+      "answer": "Oslo",
+      "accept": [],
+      "options": ["Oslo", "Odense", "Uppsala", "Helsinky"],
+      "explanation": "Oslo se v letech 1624–1925 jmenovalo Kristiania."
+    },
+    {
+      "letter": "P",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Francie?",
+      "answer": "Paříž",
+      "accept": ["Paris"],
+      "options": ["Paříž", "Lyon", "Marseille", "Nice"],
+      "explanation": "Paříží protéká řeka Seina."
+    },
+    {
+      "letter": "R",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Lotyšska?",
+      "answer": "Riga",
+      "accept": ["Rīga"],
+      "options": ["Riga", "Vilnius", "Tallinn", "Rostock"],
+      "explanation": "Riga je největší město pobaltských států."
+    },
+    {
+      "letter": "Ř",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Itálie?",
+      "answer": "Řím",
+      "accept": ["Roma", "Rome"],
+      "options": ["Řím", "Milán", "Neapol", "Turín"],
+      "explanation": "Řím byl podle pověsti založen roku 753 př. n. l."
+    },
+    {
+      "letter": "S",
+      "topic": "Zeměpis Česka",
+      "question": "Jak se jmenuje nejvyšší hora České republiky?",
+      "answer": "Sněžka",
+      "accept": [],
+      "options": ["Sněžka", "Praděd", "Lysá hora", "Ještěd"],
+      "explanation": "Sněžka v Krkonoších měří 1 603 metrů."
+    },
+    {
+      "letter": "Š",
+      "topic": "Zeměpis světa",
+      "question": "Ve které zemi leží město Barcelona?",
+      "answer": "Španělsko",
+      "accept": ["Spain"],
+      "options": ["Španělsko", "Portugalsko", "Itálie", "Francie"],
+      "explanation": "Barcelona je hlavním městem autonomního Katalánska."
+    },
+    {
+      "letter": "T",
+      "topic": "Zeměpis světa",
+      "question": "Jak se jmenuje řeka protékající Londýnem?",
+      "answer": "Temže",
+      "accept": ["Thames"],
+      "options": ["Temže", "Seina", "Rýn", "Dunaj"],
+      "explanation": "Temže měří 346 km a je nejdelší řekou Anglie."
+    },
+    {
+      "letter": "U",
+      "topic": "Vesmír a astronomie",
+      "question": "Kterou planetu objevil roku 1781 William Herschel?",
+      "answer": "Uran",
+      "accept": ["Uranus"],
+      "options": ["Uran", "Neptun", "Pluto", "Saturn"],
+      "explanation": "Uran byl první planetou objevenou dalekohledem."
+    },
+    {
+      "letter": "V",
+      "topic": "Zeměpis Česka",
+      "question": "Která řeka protéká Prahou?",
+      "answer": "Vltava",
+      "accept": [],
+      "options": ["Vltava", "Labe", "Ohře", "Morava"],
+      "explanation": "Vltava je nejdelší českou řekou – měří 430 km."
+    },
+    {
+      "letter": "Z",
+      "topic": "Vesmír a astronomie",
+      "question": "Která planeta je třetí od Slunce?",
+      "answer": "Země",
+      "accept": ["Zeme"],
+      "options": ["Země", "Mars", "Venuše", "Merkur"],
+      "explanation": "Země obíhá Slunce ve vzdálenosti asi 150 milionů km."
+    },
+    {
+      "letter": "Ž",
+      "topic": "Zvířata",
+      "question": "Které suchozemské zvíře je nejvyšší na světě?",
+      "answer": "Žirafa",
+      "accept": [],
+      "options": ["Žirafa", "Slon", "Velbloud", "Pštros"],
+      "explanation": "Žirafa dorůstá výšky až 5,5 metru."
+    }
+  ],
+  "hard": [
+    {
+      "letter": "A",
+      "topic": "Filozofie",
+      "question": "Který řecký filozof byl žákem Platóna a učitelem Alexandra Velikého?",
+      "answer": "Aristoteles",
+      "accept": ["Aristotelés"],
+      "options": ["Aristoteles", "Anaximandros", "Archimédés", "Anaxagoras"],
+      "explanation": "Aristoteles založil v Athénách školu Lykeion."
+    },
+    {
+      "letter": "B",
+      "topic": "Hudba klasická",
+      "question": "Který německý skladatel je autorem Braniborských koncertů?",
+      "answer": "Bach",
+      "accept": ["Johann Sebastian Bach", "J. S. Bach"],
+      "options": ["Bach", "Beethoven", "Brahms", "Bruckner"],
+      "explanation": "Šest koncertů věnoval Bach roku 1721 braniborskému markraběti."
+    },
+    {
+      "letter": "C",
+      "topic": "Zeměpis světa",
+      "question": "Které švýcarské město je největší?",
+      "answer": "Curych",
+      "accept": ["Zürich", "Zurich"],
+      "options": ["Curych", "Ženeva", "Bern", "Basilej"],
+      "explanation": "Hlavním městem je ale Bern, nikoli Curych."
+    },
+    {
+      "letter": "Č",
+      "topic": "Česká literatura",
+      "question": "V jehož dramatu R.U.R. se poprvé objevilo slovo robot?",
+      "answer": "Čapek",
+      "accept": ["Karel Čapek"],
+      "options": ["Čapek", "Čech", "Hašek", "Vančura"],
+      "explanation": "Slovo navrhl Karel Čapkovi jeho bratr Josef."
+    },
+    {
+      "letter": "D",
+      "topic": "Světová literatura",
+      "question": "Který italský básník napsal Božskou komedii?",
+      "answer": "Dante",
+      "accept": ["Dante Alighieri"],
+      "options": ["Dante", "Boccaccio", "Petrarca", "Ariosto"],
+      "explanation": "Dante psal Božskou komedii v letech 1308–1321."
+    },
+    {
+      "letter": "E",
+      "topic": "Matematika a čísla",
+      "question": "Který řecký matematik je autorem Základů, klasického spisu o geometrii?",
+      "answer": "Eukleides",
+      "accept": ["Euklides", "Euclid"],
+      "options": ["Eukleides", "Eratosthenés", "Empedoklés", "Epikúros"],
+      "explanation": "Základy vznikly kolem roku 300 př. n. l. v Alexandrii."
+    },
+    {
+      "letter": "F",
+      "topic": "Lidské tělo a medicína",
+      "question": "Který rakouský lékař je považován za zakladatele psychoanalýzy?",
+      "answer": "Freud",
+      "accept": ["Sigmund Freud"],
+      "options": ["Freud", "Frankl", "Fromm", "Ferenczi"],
+      "explanation": "Sigmund Freud se narodil roku 1856 v Příboře na Moravě."
+    },
+    {
+      "letter": "G",
+      "topic": "Technika a vynálezy",
+      "question": "Kdo v Evropě vynalezl knihtisk s pohyblivými literami?",
+      "answer": "Gutenberg",
+      "accept": ["Johannes Gutenberg"],
+      "options": ["Gutenberg", "Galilei", "Gauss", "Guericke"],
+      "explanation": "Gutenbergova bible vyšla kolem roku 1455 v Mohuči."
+    },
+    {
+      "letter": "H",
+      "topic": "Světové dějiny",
+      "question": "Který starověký řecký autor bývá nazýván otcem dějepisu?",
+      "answer": "Hérodotos",
+      "accept": ["Herodotos", "Herodotus"],
+      "options": ["Hérodotos", "Homér", "Hésiodos", "Hippokratés"],
+      "explanation": "Hérodotovy Dějiny popisují řecko-perské války."
+    },
+    {
+      "letter": "CH",
+      "topic": "Hudba klasická",
+      "question": "Který polský skladatel proslul klavírními nokturny a mazurkami?",
+      "answer": "Chopin",
+      "accept": ["Fryderyk Chopin"],
+      "options": ["Chopin", "Liszt", "Schumann", "Brahms"],
+      "explanation": "Chopin prožil větší část života v Paříži."
+    },
+    {
+      "letter": "I",
+      "topic": "Světové dějiny",
+      "question": "Ve které zemi leží zříceniny starověkého města Persepolis?",
+      "answer": "Írán",
+      "accept": ["Iran"],
+      "options": ["Írán", "Irák", "Indie", "Izrael"],
+      "explanation": "Persepolis byla obřadním centrem perské říše Achaimenovců."
+    },
+    {
+      "letter": "J",
+      "topic": "Dějiny Česka",
+      "question": "Ve kterém českém městě se razil tolar, z jehož názvu vznikl dolar?",
+      "answer": "Jáchymov",
+      "accept": ["Joachimsthal"],
+      "options": ["Jáchymov", "Kutná Hora", "Příbram", "Jihlava"],
+      "explanation": "Jáchymovské tolary se razily od roku 1520."
+    },
+    {
+      "letter": "K",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Malajsie?",
+      "answer": "Kuala Lumpur",
+      "accept": [],
+      "options": ["Kuala Lumpur", "Jakarta", "Manila", "Bangkok"],
+      "explanation": "Správní centrum se ale přesunulo do nedaleké Putrajayi."
+    },
+    {
+      "letter": "L",
+      "topic": "Výtvarné umění",
+      "question": "Který italský umělec namaloval Monu Lisu?",
+      "answer": "Leonardo da Vinci",
+      "accept": ["Leonardo", "da Vinci"],
+      "options": ["Leonardo da Vinci", "Raffael", "Michelangelo", "Tizian"],
+      "explanation": "Obraz vznikal zhruba v letech 1503–1506."
+    },
+    {
+      "letter": "M",
+      "topic": "Chemie",
+      "question": "Který ruský chemik sestavil periodickou tabulku prvků?",
+      "answer": "Mendělejev",
+      "accept": ["Mendelejev", "Mendeleev"],
+      "options": ["Mendělejev", "Lomonosov", "Markovnikov", "Butlerov"],
+      "explanation": "Dmitrij Mendělejev tabulku zveřejnil roku 1869."
+    },
+    {
+      "letter": "N",
+      "topic": "Světové dějiny",
+      "question": "Který francouzský císař byl definitivně poražen u Waterloo?",
+      "answer": "Napoleon",
+      "accept": ["Napoleon Bonaparte"],
+      "options": ["Napoleon", "Ludvík XVIII.", "Karel X.", "Ludvík Filip"],
+      "explanation": "Bitva u Waterloo se odehrála 18. června 1815."
+    },
+    {
+      "letter": "O",
+      "topic": "Světová literatura",
+      "question": "Který římský básník je autorem Proměn (Metamorfóz)?",
+      "answer": "Ovidius",
+      "accept": ["Publius Ovidius Naso"],
+      "options": ["Ovidius", "Vergilius", "Horatius", "Catullus"],
+      "explanation": "Ovidius skončil ve vyhnanství v Tomidě u Černého moře."
+    },
+    {
+      "letter": "P",
+      "topic": "Filozofie",
+      "question": "Který řecký filozof založil v Athénách Akademii?",
+      "answer": "Platón",
+      "accept": ["Platon", "Plato"],
+      "options": ["Platón", "Aristoteles", "Sókratés", "Pythagoras"],
+      "explanation": "Akademie fungovala téměř 900 let."
+    },
+    {
+      "letter": "R",
+      "topic": "Výtvarné umění",
+      "question": "Který renesanční malíř vytvořil ve Vatikánu fresku Athénská škola?",
+      "answer": "Raffael",
+      "accept": ["Rafael", "Raffaello"],
+      "options": ["Raffael", "Rembrandt", "Rubens", "Rossetti"],
+      "explanation": "Freska zdobí Stanza della Segnatura v Apoštolském paláci."
+    },
+    {
+      "letter": "Ř",
+      "topic": "Dějiny Česka",
+      "question": "Na kterou horu podle pověsti vystoupil praotec Čech?",
+      "answer": "Říp",
+      "accept": [],
+      "options": ["Říp", "Blaník", "Radhošť", "Ještěd"],
+      "explanation": "Na vrcholu Řípu stojí románská rotunda sv. Jiří."
+    },
+    {
+      "letter": "S",
+      "topic": "Filozofie",
+      "question": "Který athénský filozof byl odsouzen k smrti vypitím bolehlavu?",
+      "answer": "Sókratés",
+      "accept": ["Sokrates", "Socrates"],
+      "options": ["Sókratés", "Seneca", "Solón", "Sofoklés"],
+      "explanation": "Sókratés byl popraven roku 399 př. n. l."
+    },
+    {
+      "letter": "Š",
+      "topic": "Zeměpis světa",
+      "question": "Které čínské město je největší podle počtu obyvatel?",
+      "answer": "Šanghaj",
+      "accept": ["Shanghai"],
+      "options": ["Šanghaj", "Peking", "Kanton", "Šen-čen"],
+      "explanation": "Šanghaj má v aglomeraci přes 24 milionů obyvatel."
+    },
+    {
+      "letter": "T",
+      "topic": "Světová literatura",
+      "question": "Který ruský spisovatel napsal román Vojna a mír?",
+      "answer": "Tolstoj",
+      "accept": ["Lev Tolstoj", "Tolstoy"],
+      "options": ["Tolstoj", "Dostojevskij", "Turgeněv", "Čechov"],
+      "explanation": "Román vycházel na pokračování v letech 1865–1869."
+    },
+    {
+      "letter": "U",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Mongolska?",
+      "answer": "Ulánbátar",
+      "accept": ["Ulaanbaatar", "Ulanbatar"],
+      "options": ["Ulánbátar", "Astana", "Biškek", "Taškent"],
+      "explanation": "Ulánbátar je nejchladnějším hlavním městem světa."
+    },
+    {
+      "letter": "V",
+      "topic": "Světové dějiny",
+      "question": "Podle kterého italského mořeplavce dostala jméno Amerika?",
+      "answer": "Vespucci",
+      "accept": ["Amerigo Vespucci"],
+      "options": ["Vespucci", "Kolumbus", "Magalhães", "Cabot"],
+      "explanation": "Jméno navrhl roku 1507 kartograf Martin Waldseemüller."
+    },
+    {
+      "letter": "Z",
+      "topic": "Zeměpis světa",
+      "question": "Jaké je hlavní město Chorvatska?",
+      "answer": "Záhřeb",
+      "accept": ["Zagreb"],
+      "options": ["Záhřeb", "Lublaň", "Sarajevo", "Split"],
+      "explanation": "Záhřeb leží na řece Sávě pod svahy Medvednice."
+    },
+    {
+      "letter": "Ž",
+      "topic": "Dějiny Česka",
+      "question": "Který husitský vojevůdce zvítězil roku 1420 v bitvě na Vítkově?",
+      "answer": "Žižka",
+      "accept": ["Jan Žižka", "Jan Žižka z Trocnova"],
+      "options": ["Žižka", "Prokop Holý", "Jan Roháč", "Mikuláš z Husi"],
+      "explanation": "Vrch Vítkov se po bitvě lidově nazýval Žižkov."
+    }
+  ],
+  "wild": [
+    {
+      "letter": "★",
+      "topic": "Hudba populární",
+      "question": "Kolik strun má klasická kytara?",
+      "answer": "Šest",
+      "accept": ["6"],
+      "options": ["Šest", "Čtyři", "Sedm", "Dvanáct"],
+      "explanation": "Standardní ladění je E–A–D–G–H–E."
+    },
+    {
+      "letter": "★",
+      "topic": "Světové dějiny",
+      "question": "Ve kterém roce skončila v Evropě druhá světová válka?",
+      "answer": "1945",
+      "accept": ["v roce 1945"],
+      "options": ["1945", "1944", "1946", "1939"],
+      "explanation": "Německo kapitulovalo 8. května 1945."
+    },
+    {
+      "letter": "★",
+      "topic": "Fotbal",
+      "question": "Kolik hráčů má fotbalový tým na hřišti?",
+      "answer": "Jedenáct",
+      "accept": ["11"],
+      "options": ["Jedenáct", "Deset", "Dvanáct", "Devět"],
+      "explanation": "Deset hráčů v poli plus brankář."
+    },
+    {
+      "letter": "★",
+      "topic": "Chemie",
+      "question": "Jaká je chemická značka zlata?",
+      "answer": "Au",
+      "accept": ["aurum"],
+      "options": ["Au", "Ag", "Zl", "Go"],
+      "explanation": "Značka pochází z latinského aurum."
+    },
+    {
+      "letter": "★",
+      "topic": "Lidské tělo a medicína",
+      "question": "Kolik kostí má dospělý člověk?",
+      "answer": "206",
+      "accept": ["dvě stě šest"],
+      "options": ["206", "186", "224", "312"],
+      "explanation": "Novorozenec jich má kolem 300, některé postupně srůstají."
+    },
+    {
+      "letter": "★",
+      "topic": "Zeměpis světa",
+      "question": "Kolik světadílů se tradičně rozlišuje?",
+      "answer": "Sedm",
+      "accept": ["7"],
+      "options": ["Sedm", "Pět", "Šest", "Osm"],
+      "explanation": "Evropa, Asie, Afrika, Severní a Jižní Amerika, Austrálie, Antarktida."
+    }
+  ]
+}

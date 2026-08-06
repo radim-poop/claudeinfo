@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AZ pyramida — vědomostní hra</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔺</text></svg>">
+</head>
+<body>
+
+<div class="studio"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 36" width="34" height="30">
+        <polygon points="20,2 38,34 2,34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="20,13 27,26 13,26" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="brand__text">AZ&nbsp;pyramida</span>
+  </div>
+  <div class="topbar__right">
+    <span id="apiBadge" class="badge badge--muted">zjišťuji režim…</span>
+    <button id="btnRules" class="ghost-btn" type="button">Pravidla</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ NASTAVENÍ ============ -->
+  <section id="screen-setup" class="screen screen--active">
+    <div class="panel">
+      <h1 class="panel__title">Nová hra</h1>
+      <p class="panel__lead">
+        Sedmiřadá pyramida, 28 polí, na každém jedno písmeno. Odpověď vždycky
+        začíná na písmeno svého pole. Vyhrává ten, kdo svými poli spojí
+        všechny&nbsp;tři strany trojúhelníku.
+      </p>
+
+      <fieldset class="block">
+        <legend>Hráči</legend>
+        <div class="seg" role="radiogroup" aria-label="Počet hráčů">
+          <button type="button" class="seg__btn is-active" data-players="2">2 hráči</button>
+          <button type="button" class="seg__btn" data-players="3">3 hráči</button>
+        </div>
+        <div id="playerList" class="players-setup"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Témata otázek</legend>
+        <div class="row-actions">
+          <button type="button" id="btnRandomThemes" class="chip-btn">🎲 Vylosovat 4 témata</button>
+          <button type="button" id="btnClearThemes" class="chip-btn chip-btn--quiet">Zrušit výběr</button>
+          <span class="hint" id="themeCount">vybráno 0</span>
+        </div>
+        <div id="themeChips" class="chips"></div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Tematický směr</legend>
+        <div id="directionChips" class="chips chips--wide"></div>
+        <p id="directionHint" class="hint hint--block"></p>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Obtížnost</legend>
+        <div class="difficulty">
+          <input type="range" id="difficulty" min="1" max="10" step="1" value="5">
+          <div class="difficulty__readout">
+            <span id="difficultyValue" class="difficulty__number">5</span>
+            <span id="difficultyLabel" class="difficulty__label"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="block">
+        <legend>Průběh hry</legend>
+        <div class="grid-2">
+          <label class="field">
+            <span class="field__label">Odpovídání</span>
+            <select id="answerMode">
+              <option value="choice">Výběr ze 4 možností</option>
+              <option value="open">Otevřená odpověď (píše se)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Časový limit</span>
+            <select id="timeLimit">
+              <option value="0">bez limitu</option>
+              <option value="20">20 sekund</option>
+              <option value="30" selected>30 sekund</option>
+              <option value="45">45 sekund</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Doplňující pokyn pro autora otázek <em>(nepovinné)</em></span>
+          <input type="text" id="note" maxlength="200" placeholder="např. „ať se tam objeví i něco z 90. let“">
+        </label>
+      </fieldset>
+
+      <p id="setupError" class="error" hidden></p>
+      <button id="btnStart" class="primary-btn" type="button">Spustit hru</button>
+    </div>
+  </section>
+
+  <!-- ============ NAČÍTÁNÍ ============ -->
+  <section id="screen-loading" class="screen">
+    <div class="loader">
+      <div class="loader__pyramid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h2 id="loadingTitle">Píšu otázky…</h2>
+      <p id="loadingNote" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- ============ HRA ============ -->
+  <section id="screen-game" class="screen">
+    <div class="board-layout">
+      <aside id="scoreboard" class="scoreboard"></aside>
+
+      <div class="board">
+        <div id="turnBanner" class="turn-banner"></div>
+        <div id="pyramid" class="pyramid" role="grid" aria-label="Herní pyramida"></div>
+        <div class="board__foot">
+          <span class="legend"><i class="swatch swatch--free"></i> volné</span>
+          <span class="legend"><i class="swatch swatch--dead"></i> propadlé (nikdo neuhodl)</span>
+          <button type="button" id="btnQuit" class="ghost-btn">Ukončit hru</button>
+        </div>
+        <p id="sourceNote" class="source-note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VÝSLEDEK ============ -->
+  <section id="screen-result" class="screen">
+    <div class="panel panel--center">
+      <p class="result__eyebrow">Konec hry</p>
+      <h2 id="resultTitle" class="result__title"></h2>
+      <p id="resultDetail" class="panel__lead"></p>
+      <div id="resultBoardWrap" class="result__board"></div>
+      <div class="row-actions row-actions--center">
+        <button id="btnRematch" class="primary-btn" type="button">Odveta se stejným nastavením</button>
+        <button id="btnNewSetup" class="ghost-btn" type="button">Změnit nastavení</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ OTÁZKA ============ -->
+<div id="questionOverlay" class="overlay" hidden>
+  <div class="quiz" role="dialog" aria-modal="true" aria-labelledby="quizQuestion">
+    <div class="quiz__head">
+      <span id="quizLetter" class="quiz__letter"></span>
+      <div class="quiz__meta">
+        <span id="quizPlayer" class="quiz__player"></span>
+        <span id="quizTopic" class="quiz__topic"></span>
+      </div>
+    </div>
+    <div id="quizTimer" class="quiz__timer"><i></i></div>
+    <p id="quizQuestion" class="quiz__question"></p>
+    <p id="quizPrompt" class="quiz__prompt"></p>
+
+    <div id="quizOptions" class="quiz__options"></div>
+
+    <form id="quizOpenForm" class="quiz__open" hidden autocomplete="off">
+      <input type="text" id="quizOpenInput" placeholder="Napiš odpověď…" autocomplete="off" spellcheck="false">
+      <button type="submit" class="primary-btn primary-btn--slim">Odpovědět</button>
+    </form>
+
+    <div id="quizResult" class="quiz__result" hidden>
+      <p id="quizVerdict" class="quiz__verdict"></p>
+      <p id="quizExplain" class="quiz__explain"></p>
+      <div class="row-actions row-actions--center">
+        <button type="button" id="btnOverride" class="ghost-btn" hidden>Přesto uznat</button>
+        <button type="button" id="btnContinue" class="primary-btn primary-btn--slim">Pokračovat</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRAVIDLA ============ -->
+<div id="rulesOverlay" class="overlay" hidden>
+  <div class="quiz quiz--text" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle" class="panel__title">Pravidla</h2>
+    <ol class="rules">
+      <li>Pyramida má <strong>28 polí v sedmi řadách</strong>. Každé pole nese písmeno; odpověď na jeho otázku tímto písmenem začíná. Pole&nbsp;<strong>★</strong> je žolík — odpověď může začínat jakkoli.</li>
+      <li>Hráč na tahu si vybere libovolné volné nebo propadlé pole a dostane otázku.</li>
+      <li><strong>Správná odpověď</strong> = pole je jeho. <strong>Špatná</strong> = pole propadne (zčerná) a může ho získat kdokoli další, kdo na něj odpoví správně.</li>
+      <li>Po každé odpovědi — správné i špatné — jde tah na dalšího hráče.</li>
+      <li>Vyhrává ten, kdo svými poli vytvoří <strong>souvislou cestu spojující všechny tři strany</strong> trojúhelníku: levou, pravou a spodní.</li>
+      <li>Když už nikdo nemůže cestu dokončit, vyhrává hráč s <strong>více poli</strong>.</li>
+    </ol>
+    <button type="button" id="btnRulesClose" class="primary-btn primary-btn--slim">Rozumím</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
