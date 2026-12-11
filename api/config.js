@@ -9,6 +9,7 @@ export default function handler(req, res) {
     themes: THEMES,
     directions: DIRECTIONS,
     hasApiKey: Boolean(process.env.ANTHROPIC_API_KEY),
+    requiresCode: Boolean(process.env.GAME_CODE?.trim()),
     cellCount: CELL_COUNT,
   });
 }

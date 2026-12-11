@@ -12,7 +12,9 @@ try {
 
 const { generateQuestions } = await import('./lib/generator.js');
 const { THEMES, DIRECTIONS, randomThemes } = await import('./lib/themes.js');
-const { shuffledLetters, CELL_COUNT } = await import('./lib/letters.js');
+const { shuffledLetters, sanitizeLetters, CELL_COUNT } = await import('./lib/letters.js');
+
+const GAME_CODE = process.env.GAME_CODE?.trim();
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(HERE, 'public');
@@ -90,11 +92,11 @@ function validateRequest(body) {
   const themes = Array.isArray(body.themes)
     ? body.themes.map((t) => String(t).slice(0, 60)).filter(Boolean).slice(0, 8)
     : [];
+  if (!themes.length) throw new Error('Vyberte alespoň jedno téma.');
   const difficulty = Math.min(10, Math.max(1, Math.round(Number(body.difficulty) || 5)));
   const direction = String(body.direction ?? 'Vyvážený mix').slice(0, 120);
   const note = String(body.note ?? '').slice(0, 400).trim();
-  if (!themes.length) throw new Error('Vyberte alespoň jedno téma.');
-  return { themes, difficulty, direction, note };
+  return { themes, letters: sanitizeLetters(body.letters), difficulty, direction, note };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -104,8 +106,14 @@ const server = http.createServer(async (req, res) => {
         themes: THEMES,
         directions: DIRECTIONS,
         hasApiKey: Boolean(process.env.ANTHROPIC_API_KEY),
+        requiresCode: Boolean(GAME_CODE),
         cellCount: CELL_COUNT,
       });
+      return;
+    }
+
+    if (req.method === 'GET' && req.url === '/api/board') {
+      sendJson(res, 200, { letters: shuffledLetters() });
       return;
     }
 
@@ -116,19 +124,22 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'POST' && req.url === '/api/questions') {
       const body = await readBody(req);
+      if (GAME_CODE && String(body.code ?? '').trim() !== GAME_CODE) {
+        sendJson(res, 401, { error: 'Neplatný herní kód.' });
+        return;
+      }
       const params = validateRequest(body);
-      const letters = shuffledLetters();
       const started = Date.now();
-      const result = await generateQuestions({ ...params, letters });
+      const result = await generateQuestions(params);
       console.log(
-        `[questions] source=${result.source} obtížnost=${params.difficulty} ` +
-          `témata=${params.themes.length} za ${((Date.now() - started) / 1000).toFixed(1)} s`,
+        `[questions] source=${result.source} písmen=${params.letters.length} ` +
+          `obtížnost=${params.difficulty} za ${((Date.now() - started) / 1000).toFixed(1)} s`,
       );
       sendJson(res, 200, {
         source: result.source,
         reason: result.reason ?? null,
         questions: result.questions,
-        letters,
+        letters: params.letters,
       });
       return;
     }

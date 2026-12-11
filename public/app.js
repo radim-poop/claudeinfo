@@ -121,6 +121,15 @@ async function initSetup() {
     badge.title = 'Nastavte ANTHROPIC_API_KEY a otázky se budou generovat na míru.';
   }
 
+  // Herní kód se ptá jen tam, kde je nastavený; ať ho hráč nepíše pokaždé,
+  // pamatujeme si ho v prohlížeči.
+  $('codeField').hidden = !serverConfig.requiresCode;
+  if (serverConfig.requiresCode) {
+    try {
+      $('gameCode').value = localStorage.getItem('az-pyramida-code') ?? '';
+    } catch { /* soukromý režim prohlížeče */ }
+  }
+
   renderThemeChips();
   renderDirectionChips();
   renderPlayerRows();
@@ -231,6 +240,56 @@ function updateDifficultyLabel() {
    Start hry
    ============================================================ */
 
+/**
+ * Otázky se generují po dávkách. Jedna serverless funkce nestihne napsat
+ * 56 otázek v časovém limitu, takže prohlížeč pošle několik požadavků
+ * naráz a výsledky slepí dohromady. Každá dávka dostane témata pootočená,
+ * aby se jednotlivé části desky netrefovaly do stejných otázek.
+ */
+const BATCH_SIZE = 4;
+
+function rotate(arr, by) {
+  if (arr.length < 2) return [...arr];
+  const n = by % arr.length;
+  return [...arr.slice(n), ...arr.slice(0, n)];
+}
+
+async function fetchQuestionBatches(config, letters, onProgress) {
+  const chunks = [];
+  for (let i = 0; i < letters.length; i += BATCH_SIZE) {
+    chunks.push(letters.slice(i, i + BATCH_SIZE));
+  }
+
+  let done = 0;
+  onProgress(0, chunks.length);
+
+  const results = await Promise.all(chunks.map(async (chunk, i) => {
+    const res = await fetch('/api/questions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        themes: rotate(config.themes, i),
+        direction: config.direction,
+        difficulty: config.difficulty,
+        note: config.note,
+        letters: chunk,
+        code: config.code || undefined,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? 'Server odmítl požadavek.');
+    onProgress(++done, chunks.length);
+    return data;
+  }));
+
+  return {
+    questions: results.flatMap((r) => r.questions),
+    // Stačí, aby ze zabudované banky přišla jedna dávka, a hráč to má vědět.
+    source: results.every((r) => r.source === 'ai') ? 'ai' : 'fallback',
+    reason: results.map((r) => r.reason).find(Boolean) ?? null,
+  };
+}
+
 async function startGame(reuseConfig = null) {
   let config = reuseConfig;
   if (!config) {
@@ -246,33 +305,35 @@ async function startGame(reuseConfig = null) {
       direction: selectedDirection?.label ?? 'Vyvážený mix',
       difficulty: Number($('difficulty').value),
       note: $('note').value.trim(),
+      code: $('gameCode').value.trim(),
       answerMode: $('answerMode').value,
       timeLimit: Number($('timeLimit').value),
       players: readPlayers(),
     };
+    if (config.code) {
+      try { localStorage.setItem('az-pyramida-code', config.code); } catch { /* nevadí */ }
+    }
   }
 
   state.config = config;
   showScreen('loading');
   $('loadingTitle').textContent = serverConfig.hasApiKey ? 'Claude píše otázky…' : 'Chystám otázky…';
   $('loadingNote').textContent = serverConfig.hasApiKey
-    ? `${config.themes.join(' · ')} — obtížnost ${config.difficulty}/10. Chvíli to potrvá, je jich 56.`
+    ? `${config.themes.join(' · ')} — obtížnost ${config.difficulty}/10`
     : 'Hraje se ze zabudované banky otázek.';
 
   let data;
   try {
-    const res = await fetch('/api/questions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        themes: config.themes,
-        direction: config.direction,
-        difficulty: config.difficulty,
-        note: config.note,
-      }),
+    const boardRes = await fetch('/api/board');
+    const board = await boardRes.json();
+    if (!boardRes.ok) throw new Error(board.error ?? 'Nepodařilo se rozdat pole.');
+
+    data = await fetchQuestionBatches(config, board.letters, (done, total) => {
+      if (!serverConfig.hasApiKey) return;
+      $('loadingNote').textContent =
+        `${config.themes.join(' · ')} — obtížnost ${config.difficulty}/10 · hotovo ${done} z ${total}`;
     });
-    data = await res.json();
-    if (!res.ok) throw new Error(data.error ?? 'Server odmítl požadavek.');
+    data.letters = board.letters;
   } catch (err) {
     $('setupError').textContent = `Otázky se nepodařilo připravit: ${err.message}`;
     $('setupError').hidden = false;

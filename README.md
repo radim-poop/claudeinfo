@@ -92,11 +92,34 @@ test/logic.test.mjs        testy herní logiky a banky otázek
 
 | Endpoint | Popis |
 |---|---|
-| `GET /api/config` | seznam témat, směrů, informace o dostupnosti API klíče |
+| `GET /api/config` | seznam témat, směrů, dostupnost API klíče a herního kódu |
+| `GET /api/board` | rozdá 28 písmen po pyramidě |
 | `GET /api/random-themes` | vylosuje čtyři témata |
-| `POST /api/questions` | `{ themes, direction, difficulty, note }` → `{ letters, questions, source, reason }` |
+| `POST /api/questions` | `{ themes, direction, difficulty, note, letters, code }` → `{ letters, questions, source, reason }` |
 
 `source` je `ai` nebo `fallback`; `reason` vysvětluje, proč se sáhlo do banky.
+
+Prohlížeč si o otázky neříká najednou, ale **po dávkách po čtyřech písmenech** —
+sedm paralelních požadavků místo jednoho. Jedna serverless funkce by 56 otázek
+v časovém limitu nestihla. Každá dávka navíc dostane témata pootočená, aby se
+jednotlivé části desky netrefovaly do stejných otázek.
+
+## Nasazení
+
+Běží na Vercelu: statické soubory z `public/`, endpointy jako funkce v `api/`.
+`server.js` zůstává pro lokální vývoj — obě cesty volají stejný kód v `lib/`.
+
+Proměnné prostředí:
+
+| Proměnná | Význam |
+|---|---|
+| `ANTHROPIC_API_KEY` | bez ní se hraje ze zabudované banky |
+| `GAME_CODE` | nepovinná pojistka — s ní se bez správného kódu negenerují otázky |
+
+> Na veřejné adrese s API klíčem může kredit protáčet kdokoli, kdo zná odkaz.
+> `GAME_CODE` je proti tomu minimální ochrana; hra se na kód zeptá jen tam, kde
+> je nastavený, a zapamatuje si ho v prohlížeči.
+
 
 ## Testy
 
