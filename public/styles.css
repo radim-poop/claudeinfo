@@ -321,6 +321,14 @@ input[type="text"]:focus, select:focus {
   .board-layout { grid-template-columns: 1fr; }
   .scoreboard { display: flex !important; gap: .5rem; }
   .scoreboard .pcard { flex: 1; }
+  /* Na úzkých displejích by 9vmin spadlo pod spodní mez clampu a pole by
+     zůstala na 40 px. Tady je odvozujeme od šířky, ať pyramida vyplní displej
+     a dotykové cíle se dostanou nad doporučených 44 px. --hh se musí přepsat
+     spolu s --hw, jinak zůstane výška spočítaná na :root. */
+  .board {
+    --hw: min(78px, calc((92vw - 30px) / 7));
+    --hh: calc(var(--hw) * 1.1547);
+  }
 }
 
 .scoreboard { display: grid; gap: .6rem; }
